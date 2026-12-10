@@ -16,7 +16,7 @@ permissions:
 jobs:
   test:
     name: Test (Elixir ${{ matrix.elixir }} / OTP ${{ matrix.otp }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     env:
       MIX_ENV: test
     strategy:
@@ -25,6 +25,8 @@ jobs:
         include:
           - elixir: "1.18"
             otp: "25"
+            # builds.hex.pm has no OTP 25 builds for ubuntu-26.04 (ubuntu-latest)
+            os: ubuntu-24.04
           - elixir: "1.18"
             otp: "27"
           - elixir: "1.19"
